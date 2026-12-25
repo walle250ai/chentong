@@ -1,0 +1,19 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#08090d">
+<title>人形机器人课堂 · 陈桐 Walle</title><meta name="description" content="用一段踢球动作做跟踪实验。先把机器人和参考动作放在同一个方向，再讨论关节误差。"><meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, noarchive">
+<meta property="og:type" content="website"><meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="陈桐 · 人形机器人课堂"><meta property="og:description" content="用一段踢球动作做跟踪实验。先把机器人和参考动作放在同一个方向，再讨论关节误差。">
+<meta property="og:image" content="../assets/football.webp">
+<link rel="icon" href="../concepts/walle-avatar.jpg"><link rel="stylesheet" href="../assets/portfolio.css">
+<link rel="stylesheet" href="../concepts/planet-link.css"><script defer src="../concepts/planet-link.js"></script>
+<script defer src="../assets/assistant.js"></script><script defer src="../assets/portfolio.js"></script><script defer src="../concepts/planet-three.js"></script><script defer src="../assets/stage.js"></script></head>
+<body class="football"><a class="skip" href="#main">跳到正文</a><header><nav><a class="brand" href="../index.html" aria-label="陈桐 Walle 首页">陈桐<span>Walle<b>.</b></span></a><a href="../projects.html" >项目库</a><a href="../notes.html" >技术手记</a><a href="../about.html" >关于我</a></nav></header>
+<a class="planet-link" href="../concepts/planet.html" aria-label="陈桐星球" draggable="false"><img alt="" src="../concepts/planet.webp" width="48" height="48"><span aria-hidden="true">星球漫游</span></a>
+<main id="main"><div class="topline"><a href="../index.html?reel=3#field">精选项目</a><span>03 / 06</span></div>
+ <section class="opening"><div><div class="kicker">人形机器人课堂　·　MuJoCo 回放</div><h1>踢同一脚球，为什么动作变了？</h1><p>用一段踢球动作做跟踪实验。先把机器人和参考动作放在同一个方向，再讨论关节误差。</p></div>
+ <aside><strong>7.62°</strong><span>对齐后的平均关节角误差</span></aside></section><figure class="showcase"><div class="window"><img src="../assets/football.webp" alt="人形机器人单脚支撑准备触球"><canvas id="stage" data-subject="football" aria-hidden="true"></canvas><span>三维示意</span></div>
+ <figcaption><span>模型示意 · 非现场录像</span><div class="play"><label>视角 <input id="rotate" type="range" min="-95" max="95" value="0" aria-label="旋转三维模型"></label><button id="spin" type="button">播放演示</button></div></figcaption></figure>
+ <div class="reading"><div class="rail"><span>人形机器人课堂</span><a href="#story">技术拆解</a><a href="#continue">继续阅读</a></div>
+ <article id="story"><section class="entry" id="football"><h3>如何分析人形机器人踢球？</h3><p>从支撑脚着地、摆动腿经过球的位置和触球后的恢复动作入手。这里的实验研究参考动作跟踪，结果来自 MuJoCo 回放。</p></section><figure class="plot"><figcaption>平均关节角误差 · 度</figcaption><div><span>对齐前</span><span class="track"><i style="width:82.6%"></i></span><b>16.52</b></div><div><span>对齐后</span><span class="track"><i style="width:38.1%"></i></span><b>7.62</b></div></figure><section class="entry" id="kick"><h3>为什么踢球动作跟不上？</h3><p>MuJoCo 回放中，机器人初始朝向和参考动作相差约 92°。只对齐起始朝向，平均关节角误差就从 16.52° 降到 7.62°。这是仿真回放的结果。</p></section><section class="entry" id="imitation"><h3>模仿学习与强化学习差在哪？</h3><p>行为克隆属于模仿学习，从示范中的状态和动作配对里学下一步。强化学习用试错和奖励调整策略。比如踢腿时，除了模仿摆腿，还要学会用支撑腿维持平衡。</p></section><section class="entry" id="simReal"><h3>从仿真到真机要解决什么问题？</h3><p>先在不同仿真器中用相同输入核对关节顺序、坐标、控制周期和动作缩放，检查延迟与执行器差异。迁到 G1 时还要核对实际接口和保护条件。跨仿真结果与真实硬件记录分别评价。</p></section></article></div><section class="continue" id="continue"><a class="next" href="../notes/loc.html"><small>相关手记</small><strong>两条轨迹一起错了四米。</strong></a><a class="next" href="mocap.html"><small>下个专题</small><strong>动作捕捉</strong></a></section></main>
+<footer><span>陈桐 · Walle</span><a href="../index.html#field">回到精选项目</a><a href="#main">回到顶部</a></footer></body></html>

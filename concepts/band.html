@@ -1,0 +1,19 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#08090d">
+<title>机器人乐队 · 陈桐 Walle</title><meta name="description" content="我在 G1 上参与上肢与灵巧手的动作设计和联调。键盘上的偏差，要从手腕、指尖和节拍三处找。"><meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, noarchive">
+<meta property="og:type" content="website"><meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="陈桐 · 机器人乐队"><meta property="og:description" content="我在 G1 上参与上肢与灵巧手的动作设计和联调。键盘上的偏差，要从手腕、指尖和节拍三处找。">
+<meta property="og:image" content="../assets/band.webp">
+<link rel="icon" href="../concepts/walle-avatar.jpg"><link rel="stylesheet" href="../assets/portfolio.css">
+<link rel="stylesheet" href="../concepts/planet-link.css"><script defer src="../concepts/planet-link.js"></script>
+<script defer src="../assets/assistant.js"></script><script defer src="../assets/portfolio.js"></script><script defer src="../concepts/planet-three.js"></script><script defer src="../assets/stage.js"></script></head>
+<body class="band"><a class="skip" href="#main">跳到正文</a><header><nav><a class="brand" href="../index.html" aria-label="陈桐 Walle 首页">陈桐<span>Walle<b>.</b></span></a><a href="../projects.html" >项目库</a><a href="../notes.html" >技术手记</a><a href="../about.html" >关于我</a></nav></header>
+<a class="planet-link" href="../concepts/planet.html" aria-label="陈桐星球" draggable="false"><img alt="" src="../concepts/planet.webp" width="48" height="48"><span aria-hidden="true">星球漫游</span></a>
+<main id="main"><div class="topline"><a href="../index.html?reel=2#field">精选项目</a><span>02 / 06</span></div>
+ <section class="opening"><div><div class="kicker">机器人乐队　·　动作联调</div><h1>手腕先到，手指再落键。</h1><p>我在 G1 上参与上肢与灵巧手的动作设计和联调。键盘上的偏差，要从手腕、指尖和节拍三处找。</p></div>
+ <aside><strong>21 点</strong><span>单手示教的离线分析</span></aside></section><figure class="showcase"><div class="window"><img src="../assets/band.webp" alt="触键前的机械手和琴键"><canvas id="stage" data-subject="band" aria-hidden="true"></canvas><span>三维示意</span></div>
+ <figcaption><span>模型示意 · 非现场录像</span><div class="play"><label>视角 <input id="rotate" type="range" min="-95" max="95" value="0" aria-label="旋转三维模型"></label><button id="spin" type="button">播放演示</button></div></figcaption></figure>
+ <div class="reading"><div class="rail"><span>机器人乐队</span><a href="#story">技术拆解</a><a href="#continue">继续阅读</a></div>
+ <article id="story"><section class="entry" id="band"><h3>机器人乐队里陈桐负责什么？</h3><p>陈桐负责 G1 上肢和灵巧手的动作设计与联调。先把演奏动作映射到关节，单独校准手腕与手指，核对钢琴键位、吉他扫弦方向，再接上整支乐队的时间轴。</p></section><section class="entry" id="glove"><h3>动捕手套怎么控制灵巧手？</h3><p>手套先用传感器记录手指的弯曲，例如用磁编码测量转角。戴上后要校准个人手型，再把人的关节活动范围映射到机器人能执行的范围。</p></section><section class="entry" id="dex"><h3>如何从人手示范学动作？</h3><p>陈桐用 DexCap 的擦盘示范做了 64 帧离线分析。先把右手 21 个关键点换到掌心坐标系，再用五个指尖的位置反求机器人关节动作。</p></section><section class="entry" id="touch"><h3>灵巧手怎么知道该用多大力？</h3><p>先判断是否接触，再结合形变和指力调整后续动作。演奏时要分别看指尖是否到达键位、是否压下、何时松开。控制方法还需要用具体传感器和任务验证。</p></section><section class="entry" id="handSwap"><h3>珞石 SR5 能直接换灵巧手吗？</h3><p>可以作为末端改造方案评估。要核对机械接口、负载与重心、通信、电源、手腕空间和抓取策略。原来的 SR5 抓杯结果来自乐白夹爪，现有资料没有证明这台机械臂已完成灵巧手改装验收。</p></section></article></div><section class="continue" id="continue"><a class="next" href="../notes/force.html"><small>相关手记</small><strong>送达数相同，受力差多少？</strong></a><a class="next" href="football.html"><small>下个专题</small><strong>人形机器人课堂</strong></a></section></main>
+<footer><span>陈桐 · Walle</span><a href="../index.html#field">回到精选项目</a><a href="#main">回到顶部</a></footer></body></html>

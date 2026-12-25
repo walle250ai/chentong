@@ -1,0 +1,61 @@
+/* Free of each page's header geometry. These are also the safe bounds used by the drag controller. */
+body > a.planet-link{
+  --orb-size:clamp(58px,4.55vw,72px);
+  --orb-edge:clamp(10px,1vw,18px);
+  --orb-top:max(72px,env(safe-area-inset-top,0px));
+  --orb-left:max(var(--orb-edge),env(safe-area-inset-left,0px));
+  --orb-right:max(var(--orb-edge),env(safe-area-inset-right,0px));
+  --orb-bottom:max(var(--orb-edge),env(safe-area-inset-bottom,0px));
+  position:fixed;z-index:31;top:0;left:0;
+  scroll-margin:var(--orb-top) var(--orb-right) var(--orb-bottom) var(--orb-left);
+  transform:translate3d(calc(100vw - var(--orb-right) - 100%),calc(58dvh - 50%),0);
+  width:var(--orb-size);height:var(--orb-size);box-sizing:border-box;
+  display:grid;place-items:center;padding:0;margin:0;border-radius:50%;
+  border:1px solid #eef7ff80;isolation:isolate;
+  background:radial-gradient(circle at 27% 15%,#e6f6ff45,transparent 46%),
+    linear-gradient(150deg,#a0b7d147,#0b10215e 40%,#1922368a 75%,#95aaff45);
+  box-shadow:inset 0 1px 1px #ffffffc2,inset 0 -2px 5px #9bb8fc52,
+    0 4px 18px #0307184a,0 1px 4px #03071838;
+  -webkit-backdrop-filter:blur(16px) saturate(145%);backdrop-filter:blur(16px) saturate(145%);
+  color:white;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;
+  -webkit-user-drag:none;touch-action:none;-webkit-tap-highlight-color:transparent;
+  transition:opacity .28s,box-shadow .3s;text-decoration:none;
+}
+body > a.planet-link::before,body > a.planet-link::after{
+  position:absolute;content:"";inset:6%;border-radius:50%;pointer-events:none;
+}
+body > a.planet-link::before{
+  box-shadow:0 0 0 1px #e2eeff24,inset 0 2px 6px #0509228a;
+  background:radial-gradient(circle at 48% 48%,#899cff61,#26304b6b 72%,#d7edff66);
+}
+body > a.planet-link::after{
+  background:linear-gradient(152deg,#fff6,transparent 29%,transparent 77%,#d9f3ff26);
+  box-shadow:inset 0 1px 1px #ffffff59;
+}
+body > a.planet-link img{
+  position:relative;display:block;width:100%;height:100%;max-width:none;object-fit:contain;
+  pointer-events:none;filter:drop-shadow(0 1px 3px #080c2544);transition:transform .2s;
+}
+body > a.planet-link span{
+  position:absolute;top:50%;right:calc(100% + 10px);transform:translateY(-50%);
+  pointer-events:none;opacity:0;transition:opacity .18s;
+  padding:8px 13px;border-radius:20px;white-space:nowrap;font:500 12px/1.4 DM,system-ui,sans-serif;
+  letter-spacing:.025em;background:#111627e8;border:1px solid #ffffff26;box-shadow:0 4px 12px #080c2230;
+}
+body > a.planet-link[data-edge="left"] span{right:auto;left:calc(100% + 10px)}
+body > a.planet-link:focus-visible{outline:2px solid #dfeeff;outline-offset:4px}
+body > a.planet-link:not(.dragging):focus-visible span{opacity:1}
+body > a.planet-link.dragging{cursor:grabbing;box-shadow:inset 0 1px 2px #fff,0 10px 36px #5d82d552}
+body > a.planet-link.dragging img{transform:scale(1.07)}
+body > a.planet-link.rest:not(:hover,:focus-visible,.dragging){opacity:.64}
+body:has(dialog[open],:fullscreen,.sc-expand,.bv-expanded,header.expanded,.n-open,#menu[aria-expanded="true"]) > a.planet-link{visibility:hidden}
+@media(hover:hover){
+  body > a.planet-link:not(.dragging):hover span{opacity:1;transition-delay:.32s}
+  body > a.planet-link:hover img{transform:scale(1.06)}
+}
+@media(max-width:680px),(max-height:510px){
+  body > a.planet-link{--orb-size:44px;--orb-edge:8px;--orb-top:max(66px,env(safe-area-inset-top,0px))}
+}
+@media(prefers-reduced-motion:reduce){
+  body > a.planet-link,body > a.planet-link img,body > a.planet-link span{transition:none}
+}
